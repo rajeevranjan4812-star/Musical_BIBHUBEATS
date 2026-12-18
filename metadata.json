@@ -1,0 +1,6 @@
+{
+  "name": "KSHMR",
+  "description": "Official-style artist showcase for KSHMR featuring upcoming tour dates, Sounds of KSHMR production carousel, full discography archive, video showcase, and an interactive editable SVG layer studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
