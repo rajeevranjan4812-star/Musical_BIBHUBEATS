@@ -1,8 +1,13 @@
 import { ReleaseItem, ShowEvent, SoundPack } from '../types';
 
-export const HERO_LANDING_IMAGE = '/assets/aistudio/WhatsApp_Image_2026-12-15_at_2.45.05_AM_91527f18.jpeg';
-export const ARTIST_PORTRAIT_IMAGE = '/assets/aistudio/DSC_9780_a4844326.JPG';
-export const HERO_STUDIO_IMAGE = '/assets/aistudio/Bibhu2_363a0158.jpeg';
+export const HERO_LANDING_IMAGE = '/assets/optimized/hero-landing.webp';
+export const ARTIST_PORTRAIT_IMAGE = '/assets/optimized/artist-portrait.webp';
+export const HERO_STUDIO_IMAGE = '/assets/optimized/hero-studio.webp';
+export const PRELOAD_IMAGES: string[] = [
+  HERO_LANDING_IMAGE,
+  ARTIST_PORTRAIT_IMAGE,
+  HERO_STUDIO_IMAGE,
+];
 export const VOL4_COVER = '/src/assets/images/sound_pack_vol4_1797617591138.jpg';
 export const VOL3_COVER = '/src/assets/images/sound_pack_vol3_1797617590038.jpg';
 export const VOL2_COVER = '/src/assets/images/sound_pack_vol2_1797617591356.jpg';

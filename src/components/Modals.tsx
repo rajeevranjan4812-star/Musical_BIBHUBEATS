@@ -1,9 +1,18 @@
 import React, { useState } from 'react';
-import { Check, Layers, Pause, Play, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, Layers, Mail, Pause, Play, X } from 'lucide-react';
 import { ARTIST_BIO_SHORT, CAREER_MILESTONES } from '../data/catalog';
 import { ShowEvent, SoundPack } from '../types';
 import { synthPreview } from '../utils/audioPreview';
 import { BespokeCoverSvg, ResilientImage } from './ArtworkCover';
+
+const CONTACT_EMAIL = 'bibhutiran9334@gmail.com';
+
+const INQUIRY_OPTIONS = [
+  'Song Purchase & Beat Licensing',
+  'Booking & Collaborations',
+  'Press & Interviews',
+  'Sound Pack Support',
+] as const;
 
 interface CloseableProps {
   onClose: () => void;
@@ -24,7 +33,7 @@ function ModalShell({
       aria-label={title}
     >
       <div
-        className={`relative w-full ${maxWidth} bg-[#0d0d0d] border border-white/20 text-white p-5 sm:p-9 my-auto max-h-[90vh] overflow-y-auto`}
+        className={`relative w-full ${maxWidth} bg-[#0d0d0d] border border-white/20 text-white p-5 sm:p-7 my-auto max-h-[92vh] overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -41,47 +50,128 @@ function ModalShell({
   );
 }
 
+function buildMailLinks(name: string, email: string, subject: string, message: string) {
+  const emailSubject = `[BI₿HU BEATS] ${subject} — ${name.trim()}`;
+  const emailBody = [
+    `Name: ${name.trim()}`,
+    `Reply-To Email: ${email.trim()}`,
+    `Inquiry Type: ${subject}`,
+    '',
+    'Message:',
+    message.trim(),
+  ].join('\n');
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    CONTACT_EMAIL
+  )}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+  const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    emailSubject
+  )}&body=${encodeURIComponent(emailBody)}`;
+
+  return { gmailUrl, mailtoUrl };
+}
+
 export function ContactModal({ onClose }: CloseableProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('Booking & Tour Inquiry');
+  const [subject, setSubject] = useState<string>(INQUIRY_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const { gmailUrl, mailtoUrl } = buildMailLinks(name, email, subject, message);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    // Trigger Gmail compose in a new tab directly from the user gesture without window.open
+    const link = document.createElement('a');
+    link.href = gmailUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
     setSubmitted(true);
+  };
+
+  const handleCopyEmail = () => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard
+        .writeText(CONTACT_EMAIL)
+        .then(() => {
+          setCopied(true);
+          window.setTimeout(() => setCopied(false), 2000);
+        })
+        .catch(() => {});
+    }
   };
 
   return (
     <ModalShell onClose={onClose} title="Contact BI₿HU BEATS">
-      <h2 className="font-display text-3xl font-semibold tracking-[0.06em]">CONTACT</h2>
-      <p className="text-sm text-white/65 mt-1.5">
-        Booking, collaborations, press inquiries, and beat licensing.
+      <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.06em] pr-10">
+        CONTACT
+      </h2>
+      <p className="text-xs sm:text-sm text-white/65 mt-1">
+        Song purchases, beat licensing, booking, and collaborations — sent directly to{' '}
+        <span className="text-white/90">{CONTACT_EMAIL}</span>.
       </p>
 
       {submitted ? (
-        <div className="py-10 text-center">
-          <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center mx-auto mb-4">
-            <Check className="w-6 h-6" />
+        <div className="py-7 text-center">
+          <div className="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center mx-auto mb-4">
+            <Check className="w-5 h-5" />
           </div>
-          <h3 className="font-display text-xl tracking-[0.06em]">MESSAGE RECEIVED</h3>
-          <p className="text-sm text-white/70 mt-2">
-            Thanks, {name}. Our management team will follow up at {email}.
+          <h3 className="font-display text-xl tracking-[0.06em]">READY TO SEND IN GMAIL</h3>
+          <p className="text-xs sm:text-sm text-white/70 mt-2 max-w-[38ch] mx-auto">
+            Your message for <span className="text-white">{subject}</span> has been prepared for{' '}
+            <span className="text-white">{CONTACT_EMAIL}</span>. Press send in Gmail to complete.
           </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-7 font-display text-xs tracking-[0.12em] border border-white/40 hover:bg-white hover:text-black transition-colors px-8 py-3"
-          >
-            CLOSE
-          </button>
+
+          <div className="mt-6 flex flex-col gap-2.5">
+            <a
+              href={gmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-neutral-200 transition-colors font-display text-xs sm:text-sm font-medium tracking-[0.1em] py-3.5 min-h-[44px]"
+            >
+              <span>OPEN IN GMAIL</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <a
+              href={mailtoUrl}
+              className="w-full inline-flex items-center justify-center gap-2 border border-white/35 text-white hover:border-white hover:bg-white/10 transition-colors font-display text-xs sm:text-sm tracking-[0.1em] py-3 min-h-[44px]"
+            >
+              <Mail className="w-4 h-4" />
+              <span>OPEN MAIL APP</span>
+            </a>
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-5 text-xs">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-1.5 text-white/65 hover:text-white transition-colors min-h-[36px]"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied email' : 'Copy email'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="text-white/65 hover:text-white underline underline-offset-4 transition-colors min-h-[36px]"
+            >
+              Edit message
+            </button>
+          </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
           <label className="block">
-            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1.5">
+            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1">
               NAME
             </span>
             <input
@@ -90,11 +180,11 @@ export function ContactModal({ onClose }: CloseableProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-base sm:text-sm outline-none"
             />
           </label>
           <label className="block">
-            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1.5">
+            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1">
               EMAIL
             </span>
             <input
@@ -103,43 +193,48 @@ export function ContactModal({ onClose }: CloseableProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-base sm:text-sm outline-none"
             />
           </label>
           <label className="block">
-            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1.5">
+            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1">
               INQUIRY TYPE
             </span>
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-base sm:text-sm outline-none"
             >
-              <option>Booking &amp; Collaborations</option>
-              <option>Beat Licensing &amp; Custom Production</option>
-              <option>Press &amp; Interviews</option>
-              <option>Sound Pack Support</option>
+              {INQUIRY_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
             </select>
           </label>
           <label className="block">
-            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1.5">
+            <span className="block font-display text-[11px] tracking-[0.12em] text-white/60 mb-1">
               MESSAGE
             </span>
             <textarea
               required
-              rows={4}
+              rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Share event dates, location, or details..."
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none resize-none"
+              placeholder="Mention song/beat name, license type, or event details..."
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-base sm:text-sm outline-none resize-none"
             />
           </label>
-          <button
-            type="submit"
-            className="w-full bg-white text-black hover:bg-neutral-200 transition-colors font-display text-sm font-medium tracking-[0.1em] py-3.5"
-          >
-            SEND MESSAGE
-          </button>
+
+          <div className="pt-1 flex flex-col gap-2">
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-neutral-200 transition-colors font-display text-sm font-medium tracking-[0.1em] py-3.5 min-h-[44px]"
+            >
+              <span>SEND VIA GMAIL</span>
+              <ExternalLink className="w-4 h-4" />
+            </button>
+          </div>
         </form>
       )}
     </ModalShell>

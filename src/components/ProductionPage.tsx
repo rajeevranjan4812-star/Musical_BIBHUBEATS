@@ -14,7 +14,10 @@ export function ProductionPage({ onOpenLayerStudio }: ProductionPageProps) {
         <ResilientImage
           src={HERO_STUDIO_IMAGE}
           alt="BI₿HU BEATS producing inside the studio with guitar, headphones, and laptop"
-          className="absolute inset-0 w-full h-full object-cover object-[center_58%] img-exif-upright"
+          className="absolute inset-0 w-full h-full object-cover object-[center_58%]"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           fallbackTitle="BI₿HU BEATS"
           fallbackSubtitle="STUDIO PRODUCTION"
         />

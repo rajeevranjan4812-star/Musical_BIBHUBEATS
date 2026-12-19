@@ -19,6 +19,9 @@ export function HomePage({ onOpenBio }: HomePageProps) {
           src={HERO_LANDING_IMAGE}
           alt="BI₿HU BEATS working at the studio desk with headphones and laptop"
           className="w-full h-full object-cover object-[28%_22%] sm:object-[center_22%]"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           fallbackTitle="BI₿HU BEATS"
           fallbackSubtitle="OFFICIAL"
         />
@@ -32,7 +35,10 @@ export function HomePage({ onOpenBio }: HomePageProps) {
             <ResilientImage
               src={ARTIST_PORTRAIT_IMAGE}
               alt="Portrait of BI₿HU BEATS"
-              className="w-full h-full object-cover object-top img-exif-upright"
+              className="w-full h-full object-cover object-top"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               fallbackTitle="BI₿HU BEATS"
               fallbackSubtitle="ARTIST & PRODUCER"
             />
