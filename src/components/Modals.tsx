@@ -24,14 +24,14 @@ function ModalShell({
       aria-label={title}
     >
       <div
-        className={`relative w-full ${maxWidth} bg-[#0d0d0d] border border-white/20 text-white p-7 sm:p-9 my-auto`}
+        className={`relative w-full ${maxWidth} bg-[#0d0d0d] border border-white/20 text-white p-5 sm:p-9 my-auto max-h-[90vh] overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 text-white/70 hover:text-white p-1.5 transition-colors"
+          className="absolute top-3 right-3 text-white/70 hover:text-white w-10 h-10 flex items-center justify-center transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -90,7 +90,7 @@ export function ContactModal({ onClose }: CloseableProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
             />
           </label>
           <label className="block">
@@ -103,7 +103,7 @@ export function ContactModal({ onClose }: CloseableProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
             />
           </label>
           <label className="block">
@@ -113,7 +113,7 @@ export function ContactModal({ onClose }: CloseableProps) {
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-sm outline-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none"
             >
               <option>Booking &amp; Collaborations</option>
               <option>Beat Licensing &amp; Custom Production</option>
@@ -131,7 +131,7 @@ export function ContactModal({ onClose }: CloseableProps) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share event dates, location, or details..."
-              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-sm outline-none resize-none"
+              className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm outline-none resize-none"
             />
           </label>
           <button

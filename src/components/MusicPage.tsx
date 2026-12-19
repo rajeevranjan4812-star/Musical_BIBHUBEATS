@@ -40,15 +40,15 @@ const REAL_BEATS: BeatListing[] = [
 
 export function MusicPage({ onOpenLayerStudio }: MusicPageProps) {
   return (
-    <main className="bg-black text-white w-full pt-28 sm:pt-32 pb-24 sm:pb-32 px-5 sm:px-8 lg:px-12">
+    <main className="bg-black text-white w-full pt-22 sm:pt-32 pb-16 sm:pb-32 px-4 sm:px-8 lg:px-12">
       <div className="max-w-[1160px] mx-auto">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/15 pb-7 mb-10 sm:mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 border-b border-white/15 pb-6 sm:pb-7 mb-8 sm:mb-12">
           <div>
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[0.06em]">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[0.06em]">
               MUSIC
             </h1>
-            <p className="text-sm text-white/65 mt-2 flex flex-wrap items-center gap-2">
+            <p className="text-xs sm:text-sm text-white/65 mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>Bibhu Beat</span>
               <span aria-hidden="true">·</span>
               <span>Music Producer &amp; Mixing Engineer</span>
@@ -61,7 +61,7 @@ export function MusicPage({ onOpenLayerStudio }: MusicPageProps) {
             href={BEAT22_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 bg-white text-black hover:bg-neutral-200 transition-colors font-display text-xs sm:text-sm font-medium tracking-[0.1em] px-7 py-3.5 whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-black hover:bg-neutral-200 transition-colors font-display text-xs sm:text-sm font-medium tracking-[0.1em] px-7 py-3.5 min-h-[44px] whitespace-nowrap shrink-0"
           >
             <span>VISIT BEAT22 STORE</span>
             <ExternalLink className="w-4 h-4" />
@@ -74,17 +74,17 @@ export function MusicPage({ onOpenLayerStudio }: MusicPageProps) {
             {REAL_BEATS.map((beat, index) => (
               <div
                 key={beat.id}
-                className="grid grid-cols-1 md:grid-cols-[52px_1fr_auto_auto] items-center gap-4 md:gap-8 py-6 sm:py-7 border-b border-white/15 hover:bg-white/[0.03] transition-colors px-2 sm:px-3"
+                className="flex flex-col md:grid md:grid-cols-[52px_1fr_auto_auto] md:items-center gap-3 md:gap-8 py-5 sm:py-7 border-b border-white/15 hover:bg-white/[0.03] transition-colors px-1 sm:px-3"
               >
                 <span className="hidden md:block font-display text-sm text-white/45 tracking-[0.08em] tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
                 <div className="min-w-0">
-                  <h2 className="font-display text-2xl sm:text-[26px] font-medium tracking-[0.04em] text-white truncate">
+                  <h2 className="font-display text-xl sm:text-[26px] font-medium tracking-[0.04em] text-white break-words">
                     {beat.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-white/60 mt-1 flex flex-wrap items-center gap-2.5">
+                  <p className="text-xs sm:text-sm text-white/60 mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <span>{beat.producer}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{beat.bpm} BPM</span>
@@ -93,26 +93,29 @@ export function MusicPage({ onOpenLayerStudio }: MusicPageProps) {
                   </p>
                 </div>
 
-                <div className="font-display text-xl sm:text-2xl font-semibold tracking-[0.04em] text-white tabular-nums md:text-right">
-                  {beat.price}
-                </div>
+                {/* Mobile inline price + action row; desktop flows into grid columns */}
+                <div className="flex items-center justify-between gap-4 pt-1 md:pt-0 md:contents">
+                  <div className="font-display text-xl sm:text-2xl font-semibold tracking-[0.04em] text-white tabular-nums md:text-right">
+                    {beat.price}
+                  </div>
 
-                <a
-                  href={beat.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-white/40 hover:bg-white hover:text-black hover:border-white text-white transition-colors font-display text-xs tracking-[0.1em] px-6 py-3 whitespace-nowrap"
-                >
-                  <ShoppingCart className="w-3.5 h-3.5" />
-                  <span>LISTEN &amp; BUY</span>
-                </a>
+                  <a
+                    href={beat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 border border-white/40 hover:bg-white hover:text-black hover:border-white text-white transition-colors font-display text-xs tracking-[0.1em] px-5 sm:px-6 py-3 min-h-[44px] whitespace-nowrap"
+                  >
+                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <span>LISTEN &amp; BUY</span>
+                  </a>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
         {/* Direct Store Footer Actions */}
-        <div className="mt-14 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
+        <div className="mt-10 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
           <p className="text-xs sm:text-sm text-white/55 text-center sm:text-left">
             Browse previews, licensing options, and upcoming releases directly at{' '}
             <a
@@ -129,7 +132,7 @@ export function MusicPage({ onOpenLayerStudio }: MusicPageProps) {
           <button
             type="button"
             onClick={() => onOpenLayerStudio('single-sleeve')}
-            className="inline-flex items-center gap-2 text-xs font-display tracking-[0.1em] text-white/75 hover:text-white underline underline-offset-4 whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-xs font-display tracking-[0.1em] text-white/75 hover:text-white underline underline-offset-4 min-h-[44px] whitespace-nowrap"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>CUSTOMIZE COVER ART</span>

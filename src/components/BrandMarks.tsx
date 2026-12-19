@@ -118,7 +118,7 @@ export function BibhuBeatsLogo({ className = 'h-7 w-auto' }: { className?: strin
 export function BibhuFooterLogo({ className = 'h-7 w-auto' }: { className?: string }) {
   return (
     <div
-      className={`inline-flex items-center justify-center font-sans font-black tracking-[0.18em] text-2xl sm:text-3xl leading-none select-none ${className}`}
+      className={`inline-flex items-center justify-center font-sans font-black tracking-[0.14em] sm:tracking-[0.18em] text-xl sm:text-3xl leading-none select-none text-center ${className}`}
       aria-label="BI₿HU BEATS"
     >
       <span>BI₿HU BEATS</span>
@@ -179,7 +179,7 @@ export function SocialIconsRow() {
   ];
 
   return (
-    <div className="flex items-center justify-center gap-7 sm:gap-9">
+    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-8">
       {socials.map((item) => {
         const isMail = item.href.startsWith('mailto:');
         return (
@@ -190,7 +190,7 @@ export function SocialIconsRow() {
             rel={isMail ? undefined : 'noopener noreferrer'}
             aria-label={item.label}
             title={item.label}
-            className="text-black hover:opacity-55 transition-opacity p-1.5"
+            className="text-black hover:opacity-55 transition-opacity w-11 h-11 flex items-center justify-center"
           >
             {item.svg}
           </a>

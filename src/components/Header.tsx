@@ -41,15 +41,15 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent'
       }`}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-8">
+      <div className="w-full px-4 sm:px-8 lg:px-10 h-14 sm:h-20 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand wordmark */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="text-white hover:opacity-80 transition-opacity shrink-0 whitespace-nowrap"
+          className="text-white hover:opacity-80 transition-opacity shrink-0 whitespace-nowrap min-h-[44px] flex items-center"
           aria-label="BI₿HU BEATS Home"
         >
-          <BibhuBeatsLogo className="h-6 sm:h-7 md:h-8 w-auto" />
+          <BibhuBeatsLogo className="h-[19px] sm:h-7 md:h-8 w-auto max-w-[70vw]" />
         </button>
 
         {/* Zone 2: Desktop single-line nav links */}
@@ -77,7 +77,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden text-white p-2 -mr-2 shrink-0"
+          className="md:hidden text-white w-11 h-11 -mr-2 flex items-center justify-center shrink-0"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
         >
@@ -89,7 +89,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       {menuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden bg-black border-b border-white/15 px-5 py-4 flex flex-col gap-3"
+          className="md:hidden bg-black/98 border-b border-white/15 px-5 py-3 flex flex-col"
         >
           {NAV_ITEMS.map((item) => {
             const active = currentPage === item.id;
@@ -98,7 +98,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`font-display text-left text-base tracking-[0.1em] py-2 border-b border-white/10 last:border-b-0 ${
+                className={`font-display text-left text-base tracking-[0.1em] py-3.5 min-h-[44px] border-b border-white/10 last:border-b-0 ${
                   active ? 'text-white' : 'text-white/75'
                 }`}
               >

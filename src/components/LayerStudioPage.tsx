@@ -263,20 +263,20 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
   };
 
   return (
-    <main className="bg-black text-white w-full pt-24 sm:pt-28 pb-20 sm:pb-24 px-4 sm:px-8 lg:px-10">
+    <main className="bg-black text-white w-full pt-20 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-10">
       <div className="max-w-[1340px] mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5 mb-6 sm:mb-8">
           <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-[0.06em]">
+            <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-[0.06em]">
               EDITABLE LAYER STUDIO
             </h1>
-            <p className="text-sm text-white/65 mt-1.5">
+            <p className="text-xs sm:text-sm text-white/65 mt-1.5">
               Toggle and reorder SVG layers, edit headline typography live, restyle colors, and
               export clean vector artwork.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
             <input
               ref={fileInputRef}
               type="file"
@@ -287,26 +287,26 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="font-display text-xs tracking-[0.1em] border border-white/35 hover:border-white hover:bg-white/10 transition-colors px-4 py-2.5 flex items-center gap-2 whitespace-nowrap"
+              className="font-display text-[11px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] border border-white/35 hover:border-white hover:bg-white/10 transition-colors px-2.5 sm:px-4 py-2.5 min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
             >
-              <Upload className="w-3.5 h-3.5" />
-              IMPORT SVG
+              <Upload className="w-3.5 h-3.5 shrink-0" />
+              <span>IMPORT</span>
             </button>
             <button
               type="button"
               onClick={handleCopySvg}
-              className="font-display text-xs tracking-[0.1em] border border-white/35 hover:border-white hover:bg-white/10 transition-colors px-4 py-2.5 flex items-center gap-2 whitespace-nowrap"
+              className="font-display text-[11px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] border border-white/35 hover:border-white hover:bg-white/10 transition-colors px-2.5 sm:px-4 py-2.5 min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'COPIED' : 'COPY SVG'}
+              {copied ? <Check className="w-3.5 h-3.5 shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
+              <span>{copied ? 'COPIED' : 'COPY'}</span>
             </button>
             <button
               type="button"
               onClick={handleDownload}
-              className="font-display text-xs tracking-[0.1em] bg-white text-black hover:bg-neutral-200 transition-colors px-5 py-2.5 flex items-center gap-2 whitespace-nowrap"
+              className="font-display text-[11px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] bg-white text-black hover:bg-neutral-200 transition-colors px-2.5 sm:px-5 py-2.5 min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" />
-              EXPORT .SVG
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>EXPORT</span>
             </button>
           </div>
         </div>
@@ -417,7 +417,7 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
                             onClick={() => handleMoveLayer(idx, -1)}
                             disabled={idx === 0}
                             aria-label={`Move ${layer.name} backward`}
-                            className="p-2 text-white/75 hover:text-white disabled:opacity-25 transition-colors"
+                            className="w-10 h-10 flex items-center justify-center text-white/75 hover:text-white disabled:opacity-25 transition-colors"
                           >
                             <ArrowUp className="w-4 h-4" />
                           </button>
@@ -426,7 +426,7 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
                             onClick={() => handleMoveLayer(idx, 1)}
                             disabled={idx === parsed.layers.length - 1}
                             aria-label={`Move ${layer.name} forward`}
-                            className="p-2 text-white/75 hover:text-white disabled:opacity-25 transition-colors"
+                            className="w-10 h-10 flex items-center justify-center text-white/75 hover:text-white disabled:opacity-25 transition-colors"
                           >
                             <ArrowDown className="w-4 h-4" />
                           </button>
@@ -436,7 +436,7 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
                             aria-label={
                               layer.visible ? `Hide ${layer.name}` : `Show ${layer.name}`
                             }
-                            className="p-2 text-white/75 hover:text-white transition-colors"
+                            className="w-10 h-10 flex items-center justify-center text-white/75 hover:text-white transition-colors"
                           >
                             {layer.visible ? (
                               <Eye className="w-4 h-4" />
@@ -467,7 +467,7 @@ export function LayerStudioPage({ initialTemplateId }: LayerStudioPageProps) {
                           type="text"
                           value={item.content}
                           onChange={(e) => handleTextChange(item.index, e.target.value)}
-                          className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-2.5 text-sm text-white outline-none transition-colors"
+                          className="w-full bg-black border border-white/25 focus:border-white px-3.5 py-3 text-base sm:text-sm text-white outline-none transition-colors"
                         />
                       </label>
                     ))
