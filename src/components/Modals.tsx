@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Check, Copy, ExternalLink, Layers, Mail, Pause, Play, X } from 'lucide-react';
-import { ARTIST_BIO_SHORT, CAREER_MILESTONES } from '../data/catalog';
+import { ARTIST_BIO_PARAGRAPHS, CAREER_MILESTONES } from '../data/catalog';
 import { ShowEvent, SoundPack } from '../types';
 import { synthPreview } from '../utils/audioPreview';
 import { BespokeCoverSvg, ResilientImage } from './ArtworkCover';
 
-const CONTACT_EMAIL = 'bibhutiran9334@gmail.com';
+const CONTACT_EMAIL = 'bibhumusic@gmail.com';
 
 const INQUIRY_OPTIONS = [
   'Song Purchase & Beat Licensing',
@@ -416,9 +416,11 @@ export function BioModal({ onClose }: CloseableProps) {
       <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[0.05em]">
         BI₿HU BEATS
       </h2>
-      <p className="text-sm sm:text-[15px] leading-relaxed text-white/80 mt-4">
-        {ARTIST_BIO_SHORT}
-      </p>
+      <div className="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-white/80 mt-4">
+        {ARTIST_BIO_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
       <div className="mt-8 border-t border-white/15">
         {CAREER_MILESTONES.map((item) => (

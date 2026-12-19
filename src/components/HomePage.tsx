@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ARTIST_BIO_SHORT,
+  ARTIST_BIO_PARAGRAPHS,
   ARTIST_PORTRAIT_IMAGE,
   HERO_LANDING_IMAGE,
 } from '../data/catalog';
@@ -45,9 +45,11 @@ export function HomePage({ onOpenBio }: HomePageProps) {
           </div>
 
           <div className="w-full md:w-[44%] lg:w-[42%] bg-white text-black border border-black/10 p-6 sm:p-11 lg:p-14 md:-ml-[10%] lg:-ml-[11%] relative z-10 mt-0 shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col items-center text-center">
-            <p className="font-sans text-[14px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.7] text-[#1f1f1f] max-w-[38ch]">
-              {ARTIST_BIO_SHORT}
-            </p>
+            <div className="space-y-4 font-sans text-[14px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.68] text-[#1f1f1f] max-w-[38ch]">
+              {ARTIST_BIO_PARAGRAPHS.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <button
               type="button"
               onClick={onOpenBio}

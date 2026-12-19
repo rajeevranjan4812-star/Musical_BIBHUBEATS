@@ -130,7 +130,7 @@ export function SocialIconsRow() {
   const socials = [
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/realbibhu5',
+      href: 'https://www.instagram.com/bibhubeat?gwpx=MXFxNWhhNGxqa2hsNA==',
       svg: (
         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -167,8 +167,8 @@ export function SocialIconsRow() {
       ),
     },
     {
-      label: 'Gmail (bibhutiran9334@gmail.com)',
-      href: 'mailto:bibhutiran9334@gmail.com',
+      label: 'Gmail (bibhumusic@gmail.com)',
+      href: 'mailto:bibhumusic@gmail.com',
       svg: (
         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="4" width="20" height="16" rx="2.5" />

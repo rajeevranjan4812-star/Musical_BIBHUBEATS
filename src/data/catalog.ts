@@ -14,8 +14,13 @@ export const VOL2_COVER = '/src/assets/images/sound_pack_vol2_1797617591356.jpg'
 
 export const UPCOMING_SHOWS: ShowEvent[] = [];
 
-export const ARTIST_BIO_SHORT =
-  'BI₿HU BEATS blends emotive melodies, hard-hitting percussion, and cinematic sound design into a signature global sound. From original beats and studio productions to immersive sample libraries, BI₿HU BEATS brings fresh energy to listeners and creators worldwide across Spotify, Instagram, and YouTube.';
+export const ARTIST_BIO_PARAGRAPHS: string[] = [
+  'Bibhu Beats is an independent music production brand focused on creating distinctive sounds and delivering quality music production.',
+  'Specializing in Hip-Hop, Trap, Drill, R&B and Lo-Fi, I bring ideas to life through creative beatmaking, sound design and production.',
+  'Inspired by the sounds and creativity of KSHMR and Sez On The Beat, my goal is to develop a unique sonic identity with every production.',
+];
+
+export const ARTIST_BIO_SHORT = ARTIST_BIO_PARAGRAPHS.join('\n\n');
 
 export const CAREER_MILESTONES = [
   { year: '2021', title: 'First Beat Releases', detail: 'Began crafting original instrumentals fusing rhythmic percussion with atmospheric melodies.' },

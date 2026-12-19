@@ -27,6 +27,41 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'beat22-dev-proxy',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use('/api/beat22', async (req, res) => {
+            if (req.method && req.method !== 'GET') {
+              res.statusCode = 405;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({error: 'Method not allowed'}));
+              return;
+            }
+            try {
+              const upstream = await fetch(
+                'https://api-server.illpeoplemusic.com/api/v2/beat/public-list',
+                {
+                  method: 'POST',
+                  headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+                  body: JSON.stringify({
+                    filter: {created_by: '6a7b70d0053e71c21f320b57'},
+                    page: {offset: 0, limit: 50},
+                  }),
+                },
+              );
+              const text = await upstream.text();
+              res.statusCode = upstream.ok ? 200 : 502;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(text);
+            } catch {
+              res.statusCode = 502;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({error: 'Unable to fetch Beat22 catalog'}));
+            }
+          });
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
