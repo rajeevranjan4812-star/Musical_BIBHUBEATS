@@ -3,10 +3,10 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
 import { LayerStudioPage } from './components/LayerStudioPage';
-import { BioModal, ContactModal, SoundPackModal } from './components/Modals';
+import { BioModal, ContactModal } from './components/Modals';
 import { MusicPage } from './components/MusicPage';
 import { ProductionPage } from './components/ProductionPage';
-import { PageRoute, SoundPack } from './types';
+import { PageRoute } from './types';
 import { synthPreview } from './utils/audioPreview';
 
 function readInitialPage(): PageRoute {
@@ -24,7 +24,6 @@ export default function App() {
 
   const [contactOpen, setContactOpen] = useState(false);
   const [bioOpen, setBioOpen] = useState(false);
-  const [selectedPack, setSelectedPack] = useState<SoundPack | null>(null);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -54,10 +53,7 @@ export default function App() {
       <div className="flex-1">
         {currentPage === 'home' && <HomePage onOpenBio={() => setBioOpen(true)} />}
         {currentPage === 'production' && (
-          <ProductionPage
-            onSelectPack={setSelectedPack}
-            onOpenLayerStudio={openLayerStudio}
-          />
+          <ProductionPage onOpenLayerStudio={openLayerStudio} />
         )}
         {currentPage === 'music' && <MusicPage onOpenLayerStudio={openLayerStudio} />}
         {currentPage === 'layers' && (
@@ -69,13 +65,6 @@ export default function App() {
 
       {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
       {bioOpen && <BioModal onClose={() => setBioOpen(false)} />}
-      {selectedPack && (
-        <SoundPackModal
-          pack={selectedPack}
-          onClose={() => setSelectedPack(null)}
-          onOpenLayerStudio={openLayerStudio}
-        />
-      )}
     </div>
   );
 }

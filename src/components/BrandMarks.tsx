@@ -140,6 +140,15 @@ export function SocialIconsRow() {
       ),
     },
     {
+      label: 'Facebook',
+      href: 'https://www.facebook.com/share/1CXBMKpSuB/',
+      svg: (
+        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      ),
+    },
+    {
       label: 'Spotify',
       href: 'https://open.spotify.com/artist/5sL9L8IEXpt73TS2IRBqhE?nd=1&dlsi=0016ab4bcfe2475e',
       svg: (
